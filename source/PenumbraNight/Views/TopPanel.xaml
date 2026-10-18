@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:commands="clr-namespace:Playnite.Commands;assembly=Playnite"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     mc:Ignorable="d">
 
@@ -153,6 +154,7 @@
         </Style.Triggers>
     </Style>
 
+
     <Style TargetType="{x:Type TopPanel}">
         <Setter Property="Template">
             <Setter.Value>
@@ -201,19 +203,114 @@
                                         VerticalAlignment="Stretch" Margin="15,6,15,6"
                                         DockPanel.Dock="{Settings PluginTopPanelAlignment}"/>
 
+                            <!-- Global Progress Bar (Rounded exactly like Filter button, crystal-clear text) -->
                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left"
-                                        HorizontalAlignment="Center" Margin="0,5,0,5">
-                                <Grid MaxWidth="600" MinWidth="300">
-                                    <ProgressBar Name="PART_ProgressGlobal" />
-                                    <TextBlock Name="PART_TextProgressText"
-                                               VerticalAlignment="Center" HorizontalAlignment="Center"
-                                               Style="{DynamicResource BaseTextBlockStyle}" Margin="5,0,5,0" />
-                                </Grid>
+                                        HorizontalAlignment="Center"
+                                        SnapsToDevicePixels="True"
+                                        UseLayoutRounding="True">
+                                <Border Background="#660a0e1e"
+                                        BorderThickness="0"
+                                        CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        ClipToBounds="True"
+                                        Margin="10,6,0,6"
+                                        Height="32"
+                                        MinWidth="220" MaxWidth="500"
+                                        SnapsToDevicePixels="True"
+                                        UseLayoutRounding="True"
+                                        Visibility="{Binding Visibility, ElementName=PART_ProgressGlobal}">
+                                    <Grid SnapsToDevicePixels="True">
+                                        <ProgressBar Name="PART_ProgressGlobal"
+                                                     Background="Transparent"
+                                                     Foreground="{DynamicResource NormalBrush}"
+                                                     BorderThickness="0"
+                                                     SnapsToDevicePixels="True">
+                                            <ProgressBar.Template>
+                                                <ControlTemplate TargetType="ProgressBar">
+                                                    <Grid x:Name="TemplateRoot" SnapsToDevicePixels="True" ClipToBounds="True">
+                                                        <Border x:Name="PART_Track" Background="Transparent" />
+                                                        <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                                                Background="{TemplateBinding Foreground}"
+                                                                Opacity="0.65"
+                                                                CornerRadius="{DynamicResource ControlCornerRadius}" />
+                                                        <Border x:Name="IndeterminateBar" HorizontalAlignment="Left"
+                                                                Width="140"
+                                                                Background="{TemplateBinding Foreground}"
+                                                                Opacity="0"
+                                                                CornerRadius="{DynamicResource ControlCornerRadius}">
+                                                            <Border.RenderTransform>
+                                                                <TranslateTransform X="-140" />
+                                                            </Border.RenderTransform>
+                                                        </Border>
+                                                    </Grid>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsIndeterminate" Value="True">
+                                                            <Setter TargetName="PART_Indicator" Property="Visibility" Value="Collapsed" />
+                                                            <Setter TargetName="IndeterminateBar" Property="Opacity" Value="0.65" />
+                                                            <Trigger.EnterActions>
+                                                                <BeginStoryboard Name="IndeterminateStoryboard">
+                                                                    <Storyboard RepeatBehavior="Forever">
+                                                                        <DoubleAnimation Storyboard.TargetName="IndeterminateBar"
+                                                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                                         From="-140" To="500" Duration="0:0:1.6" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </Trigger.EnterActions>
+                                                            <Trigger.ExitActions>
+                                                                <StopStoryboard BeginStoryboardName="IndeterminateStoryboard" />
+                                                            </Trigger.ExitActions>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </ProgressBar.Template>
+                                        </ProgressBar>
+
+                                        <TextBlock Name="PART_TextProgressText"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   Style="{DynamicResource BaseTextBlockStyle}"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   FontSize="{DynamicResource FontSizeSmall}"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="14,0,14,0"
+                                                   SnapsToDevicePixels="True"
+                                                   UseLayoutRounding="True"
+                                                   TextOptions.TextFormattingMode="Display"
+                                                   TextOptions.TextRenderingMode="ClearType" />
+                                    </Grid>
+                                </Border>
 
                                 <Button Name="PART_ButtonProgressCancel"
                                         Content="{DynamicResource LOCCancelLabel}"
                                         WindowChrome.IsHitTestVisibleInChrome="True"
-                                        Margin="5,0,0,0" />
+                                        Margin="6,6,0,6"
+                                        Height="32"
+                                        Focusable="False">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#660a0e1e"
+                                                    BorderThickness="0"
+                                                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                                                    Cursor="Hand" Padding="12,0"
+                                                    SnapsToDevicePixels="True"
+                                                    UseLayoutRounding="True"
+                                                    x:Name="CancelBorder">
+                                                <TextBlock Text="{TemplateBinding Content}"
+                                                           Style="{DynamicResource BaseTextBlockStyle}"
+                                                           FontSize="{DynamicResource FontSizeSmall}"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                           SnapsToDevicePixels="True"
+                                                           TextOptions.TextFormattingMode="Display"
+                                                           TextOptions.TextRenderingMode="ClearType"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="CancelBorder" Property="Background" Value="{DynamicResource NormalBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
                             </StackPanel>                    
                         </DockPanel>
                     </Border>

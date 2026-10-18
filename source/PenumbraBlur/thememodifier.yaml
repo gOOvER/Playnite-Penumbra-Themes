@@ -12,3 +12,19 @@ Constants:
     - ControlBackgroundColorDark: 'Dark Panel Background Color (Hex)'
     - TextColor: 'Primary Text Color (Hex)'
     - TextColorDark: 'Muted Text Color (Hex)'
+    - "Game Details"
+    - ShowReleaseYear: 'Show Release Year'
+    - ShowDeveloper: 'Show Developer'
+    - ShowPublisher: 'Show Publisher'
+    - ShowTimePlayed: 'Show Time Played'
+    - ShowLastActivity: 'Show Last Activity'
+    - ShowCompletionStatus: 'Show Completion Status'
+    - ShowAchievementsBar: 'Show Achievements Bar'
+    - ShowCriticScore: 'Show Critic Score'
+    - ShowGenres: 'Show Genres'
+    - ShowHLTBBar: 'Show HowLongToBeat Stats'
+    - EnableFocusRedirection: 'Redirect Focus When Returning From Game'
+    - "UniPlaySong (Music Player)"
+    - ShowMediaPlayerButton: 'Show Media Player Button in Top Bar'
+    - ShowNowPlayingNotification: 'Show Now Playing Notification Toast'
+

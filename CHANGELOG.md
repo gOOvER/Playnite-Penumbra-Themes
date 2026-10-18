@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Segmented Stat Cards & Info Box System**:
+  - **Penumbra Blur (Fullscreen)**: Redesigned the Game Details panel metadata with a segmented `InfoBox` card grid (`CornerRadius="8"`, `InfoBoxHeaderBrush`, `InfoBoxContentBrush`, and subtle border) separating stat categories (Time Played, Last Activity, Completion Status, Platform) into structured top header and bottom value cells. Added full-width integrated Achievements card with real-time stats (`Unlocked/Total`), percentage, and rounded progress bar supporting both `PlayniteAchievements` and `SuccessStory`. Added dedicated HowLongToBeat progress bar card.
+  - **Penumbra Night (Desktop)**: Redesigned Last Activity, Time Played, and Completion Status as frosted segmented pills (`#50101016` background, `PanelSeparatorBrush` border, divider separator, and 8px rounded corners) for clean separation and contrast over wallpapers.
+- **UniPlaySong Media Player Integration (Suite-Wide)**:
+  - **Penumbra Blur (Fullscreen)**: Added dedicated TopBar media player toggle button (`ButtonUniPlaySong`) with music note icon, full in-theme media player overlay card (`Views/Addons/UniPlaySong.xaml`) with transport controls and mode toggles, and animated "Now Playing" slide-in toast notification on track changes (`IsMusicChanged`).
+  - **Penumbra Night & Penumbra Dawn (Desktop)**: Added top bar media player button (`PART_ButtonUniPlaySong`) displaying the live playing track title with quick left-click play/pause toggle and right-click playback control menu (Play/Pause, Next Track, Previous Track, Mute).
+  - **Penumbra Night & Penumbra Dawn (Desktop)**: Added animated frosted-glass "Now Playing" toast notification in the bottom-right corner featuring album art, track title, and artist that slides into view upon track changes and auto-dismisses after 8 seconds.
+- **Directional Text Drop Shadows (`TextDropShadow`)**:
+  - Implemented high-quality directional text drop shadow effect (`TextDropShadow`, 315° angle, quality rendering bias) across Penumbra Blur, Penumbra Night, and Penumbra Dawn for game titles and metadata, significantly improving readability over bright fanart and colorful backgrounds.
+- **Focus Redirection on Game Exit (Penumbra Blur Fullscreen)**:
+  - Automatically redirects gamepad and keyboard navigation focus back to the context play button (`PART_ButtonContext`) when returning to Playnite after exiting a game session.
+- **Separated Subtitle & Tag/Genre Capsule System**:
+  - **Penumbra Dawn & Penumbra Night (Desktop)**: Redesigned the Game Details header area below the title (`PART_TextDisplayName`) to match the reference card design. Added a dedicated subtitle row displaying `ReleaseYear • Developer(s)` and a separated badge row featuring the game's score pill (`#28A745` background with 8px rounded corners), genre pills, tag pills, and favorite badge.
+- **Top Panel Global Progress Bar Redesign**:
+  - **Penumbra Dawn & Penumbra Night (Desktop)**: Restyled the global progress bar (`PART_ProgressGlobal`) and cancel button (`PART_ButtonProgressCancel`) to match the rounded `#660a0e1e` filter toggle pill (`CornerRadius="{DynamicResource ControlCornerRadius}"`, 8px rounded corners, borderless design). Added high-contrast semibold text with directional drop shadows and a subtle indeterminate indicator pulse for improved legibility over dark and colorful backgrounds. Container visibility dynamically tracks active background progress operations.
+- **Top Panel Player Polish**:
+  - Removed duplicate theme player buttons from `TopPanel.xaml`, allowing UniPlaySong's native top panel controls and status indicators to display cleanly without redundancy or layout crowding.
+
 ## [1.4.0] - 2026-10-03
 
 ### Added

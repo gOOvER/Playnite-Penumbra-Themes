@@ -26,3 +26,6 @@ Constants:
   - MainColorDark: Dark control surface color
   - BackgroundToneColor: Base background tone color
   - GridItemBackgroundColor: Grid card background color
+  - UniPlaySong (Music Player)
+  - ShowMediaPlayerButton: Show UniPlaySong media player button in the top bar
+  - ShowNowPlayingNotification: Show animated toast notification on music track change

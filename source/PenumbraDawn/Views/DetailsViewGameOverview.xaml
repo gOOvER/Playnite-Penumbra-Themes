@@ -1628,16 +1628,100 @@
                                                             VerticalAlignment="Center"
                                                             FontWeight="SemiBold"
                                                             Foreground="{DynamicResource TextBrush}"
+                                                            Effect="{DynamicResource TextDropShadow}"
                                                             Tag="{DynamicResource HideTitleIfLogoAvailable}">
-                                                        <!--<TextBlock.Effect>
-                                                            <DropShadowEffect ShadowDepth="0" RenderingBias="Quality" BlurRadius="10"/>
-                                                        </TextBlock.Effect>-->
                                                     </TextBlock>
                                                 </DockPanel>
                                             </Border>
-                                            <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                    Orientation="Horizontal" Margin="0,15,0,0">
+                                            <!-- Subtitle: Release Year • Developer -->
+                                            <StackPanel Orientation="Horizontal" Margin="2,4,0,8" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Game.Game.ReleaseYear}"
+                                                           Style="{DynamicResource BaseTextBlockStyle}"
+                                                           Foreground="{DynamicResource TextBrushDarker}"
+                                                           FontSize="{DynamicResource FontSize}"
+                                                           FontWeight="SemiBold"
+                                                           Effect="{DynamicResource TextDropShadow}"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBlock Text=" • "
+                                                           Style="{DynamicResource BaseTextBlockStyle}"
+                                                           Foreground="{DynamicResource TextBrushDarker}"
+                                                           FontSize="{DynamicResource FontSize}"
+                                                           Effect="{DynamicResource TextDropShadow}"
+                                                           VerticalAlignment="Center"
+                                                           Visibility="{Binding Game.Game.ReleaseYear, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                                                <ItemsControl ItemsSource="{Binding Game.Game.Developers}" VerticalAlignment="Center">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel Orientation="Horizontal"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding Name}"
+                                                                       Style="{DynamicResource BaseTextBlockStyle}"
+                                                                       Foreground="{DynamicResource TextBrushDarker}"
+                                                                       FontSize="{DynamicResource FontSize}"
+                                                                       Effect="{DynamicResource TextDropShadow}"
+                                                                       Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
                                             </StackPanel>
+
+                                            <!-- Separated Badges & Tags Row -->
+                                            <WrapPanel Orientation="Horizontal" Margin="2,0,0,12" VerticalAlignment="Center">
+                                                <!-- Score Badge (CriticScore / UserScore) -->
+                                                <Border Background="#28A745" CornerRadius="8" Padding="8,3" Margin="0,0,8,4"
+                                                        VerticalAlignment="Center"
+                                                        Visibility="{Binding Game.Game.CriticScore, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                                                    <TextBlock Text="{Binding Game.Game.CriticScore}" FontWeight="Bold"
+                                                               FontSize="{DynamicResource FontSizeSmall}" Foreground="White"
+                                                               VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                </Border>
+
+                                                <!-- Genres Pills -->
+                                                <ItemsControl ItemsSource="{Binding Game.Game.Genres}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel Orientation="Horizontal"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Background="#25FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
+                                                                    BorderThickness="1" CornerRadius="8" Padding="9,3" Margin="0,0,6,4">
+                                                                <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}"
+                                                                           Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                                <!-- Tags Pills -->
+                                                <ItemsControl ItemsSource="{Binding Game.Game.Tags}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel Orientation="Horizontal"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Background="#18FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
+                                                                    BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="0,0,6,4">
+                                                                <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}"
+                                                                           Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                                <!-- Favorite Star Badge -->
+                                                <Border Background="#25FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
+                                                        BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="0,0,6,4"
+                                                        Visibility="{Binding Game.Game.Favorite, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="&#xEF5C;" FontFamily="{DynamicResource FontIcoFont}" FontSize="13" Foreground="#FFD700" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </WrapPanel>
                                         </StackPanel>
                                     </DockPanel>
 

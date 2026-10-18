@@ -3,6 +3,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
                     xmlns:pctrls="clr-namespace:Playnite.FullscreenApp"
+                    xmlns:commands="clr-namespace:Playnite.Commands;assembly=Playnite"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
                     mc:Ignorable="d">
 
     <Style TargetType="{x:Type GameDetails}">
@@ -190,64 +192,278 @@
                                 </TextBlock.Effect>
                             </TextBlock>
 
-                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,20,20,20">
-                                <StackPanel>
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
+                            <!-- Subtitle: Release Year • Developer • Publisher -->
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,4,0,8">
+                                <TextBlock Text="{Binding ReleaseYear}"
+                                           Style="{DynamicResource TextBlockBaseStyle}"
+                                           FontSize="{DynamicResource FontSizeSmall}"
+                                           Opacity="0.85"
+                                           Effect="{DynamicResource TextDropShadow}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBaseStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ReleaseYear}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text=" • "
+                                           Style="{DynamicResource TextBlockBaseStyle}"
+                                           FontSize="{DynamicResource FontSizeSmall}"
+                                           Opacity="0.6">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBaseStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ReleaseYear}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Developers[0].Name, FallbackValue={Binding Developers, Converter={StaticResource ListToStringConverter}}}"
+                                           Style="{DynamicResource TextBlockBaseStyle}"
+                                           FontSize="{DynamicResource FontSizeSmall}"
+                                           Opacity="0.85"
+                                           Effect="{DynamicResource TextDropShadow}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBaseStyle}">
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- Badges Row: Score Badge, Genres, Favorite -->
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,0,0,12" VerticalAlignment="Center">
+                                <!-- Critic / Community Score Badge -->
+                                <Border CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        Background="{DynamicResource ScoreGoodBrush}"
+                                        Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding CriticScore}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding CriticScore}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding CriticScore, FallbackValue={Binding CommunityScore}}"
+                                               Foreground="White"
                                                FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="{DynamicResource LOCTimePlayed}"
-                                               Margin="0,0,0,10" />
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}" />
+                                               FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+
+                                <!-- Genre Chips -->
+                                <ItemsControl ItemsSource="{Binding Genres}" VerticalAlignment="Center">
+                                    <ItemsControl.Style>
+                                        <Style TargetType="ItemsControl">
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ItemsControl.Style>
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="{DynamicResource ControlCornerRadius}"
+                                                    Background="{DynamicResource Translucent10Brush}"
+                                                    BorderBrush="{DynamicResource InfoBoxBorderBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="8,2" Margin="0,0,6,0">
+                                                <TextBlock Text="{Binding Name}"
+                                                           Style="{DynamicResource TextBlockBaseStyle}"
+                                                           FontSize="13" Foreground="{DynamicResource TextBrush}"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Favorite Badge -->
+                                <Border CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        Background="{DynamicResource Translucent10Brush}"
+                                        BorderBrush="{DynamicResource InfoBoxBorderBrush}"
+                                        BorderThickness="1"
+                                        Padding="6,2" Margin="0,0,6,0" VerticalAlignment="Center"
+                                        Visibility="{Binding Favorite, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <TextBlock Text="&#x2605;" Foreground="#F4D03F" FontSize="13" VerticalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Segmented Info Box Grid ("Bessere Trennungen") -->
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,12" MaxWidth="760" HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="130" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" MinWidth="130" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" MinWidth="140" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" MinWidth="130" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Column 0: Time Played -->
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Top">
+                                        <TextBlock Text="{DynamicResource LOCTimePlayed}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="12" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.8" />
+                                    </Border>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Bottom">
+                                        <TextBlock Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="14" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
                                 </StackPanel>
 
-                                <StackPanel Margin="50,0,0,0">
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="{DynamicResource LOCGameLastActivityTitle}"
-                                               Margin="0,0,0,10" />
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
+                                <!-- Column 2: Last Played / Last Activity -->
+                                <StackPanel Grid.Column="2">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Top">
+                                        <TextBlock Text="{DynamicResource LOCGameLastActivityTitle}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="12" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.8" />
+                                    </Border>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Bottom">
+                                        <TextBlock Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="14" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
                                 </StackPanel>
 
-                                <StackPanel Margin="50,0,0,0">
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="{DynamicResource LOCGameReleaseDateTitle}"
-                                               Margin="0,0,0,10" />
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               Text="{Binding ReleaseDate}" />
+                                <!-- Column 4: Completion Status -->
+                                <StackPanel Grid.Column="4">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Top">
+                                        <TextBlock Text="{DynamicResource LOCCompletionStatus}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="12" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.8" />
+                                    </Border>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Bottom">
+                                        <TextBlock Text="{Binding CompletionStatus.Name, FallbackValue={Binding CompletionStatus, Converter={StaticResource ListToStringConverter}}}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="14" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
                                 </StackPanel>
 
-                                <StackPanel Margin="50,0,0,0">
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="{DynamicResource LOCGamePlatformTitle}"
-                                               Margin="0,0,0,10" />
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               Text="{Binding Platforms, Converter={StaticResource ListToStringConverter}}" />
+                                <!-- Column 6: Platforms -->
+                                <StackPanel Grid.Column="6">
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Top">
+                                        <TextBlock Text="{DynamicResource LOCGamePlatformTitle}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="12" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.8" />
+                                    </Border>
+                                    <Border Style="{DynamicResource InfoBox}" Tag="Bottom">
+                                        <TextBlock Text="{Binding Platforms, Converter={StaticResource ListToStringConverter}}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="14" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
                                 </StackPanel>
+                            </Grid>
 
-                                <StackPanel Margin="50,0,0,0"
-                                            Visibility="{PluginSettings Plugin=PlayniteAchievements, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={PluginSettings Plugin=SuccessStory, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}}">
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="{DynamicResource LOCAchievements_Title}"
-                                               FallbackValue="Achievements"
-                                               Margin="0,0,0,10" />
-                                    <ContentControl x:Name="PlayniteAchievements_AchievementProgressBar" MaxHeight="28"
-                                                    Visibility="{PluginStatus Plugin=PlayniteAchievements, Status=Installed}"/>
-                                    <ContentControl x:Name="SuccessStory_PluginProgressBar" MaxHeight="28"
-                                                    Visibility="{PluginStatus Plugin=PlayniteAchievements, Path=IsInstalled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
-                                </StackPanel>
+                            <!-- Achievements Progress Bar Card (Full Width) -->
+                            <Border Style="{DynamicResource InfoBox}" Tag="Full" DockPanel.Dock="Top"
+                                    Margin="0,0,0,12" Padding="10,6" MaxWidth="760" HorizontalAlignment="Left"
+                                    Visibility="{PluginSettings Plugin=PlayniteAchievements, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={PluginSettings Plugin=SuccessStory, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}}">
+                                <Border.Style>
+                                    <Style TargetType="Border" BasedOn="{StaticResource InfoBox}">
+                                        <Style.Triggers>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="6" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0" Margin="0,0,0,4">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{DynamicResource LOCAchievements_Title}"
+                                                       Style="{DynamicResource TextBlockBaseStyle}"
+                                                       FontSize="13" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                       Opacity="0.8" Margin="0,0,8,0" />
+                                            <!-- Stats Unlocked/Total from PlayniteAchievements -->
+                                            <TextBlock Text="{PluginSettings Plugin=PlayniteAchievements, Path=Unlocked, StringFormat='{}{0}/'}"
+                                                       Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                       Visibility="{PluginStatus Plugin=PlayniteAchievements, Status=Installed}" />
+                                            <TextBlock Text="{PluginSettings Plugin=PlayniteAchievements, Path=Total}"
+                                                       Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                       Visibility="{PluginStatus Plugin=PlayniteAchievements, Status=Installed}" />
+                                            <!-- Stats Unlocked/Total from SuccessStory -->
+                                            <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, StringFormat='{}{0}/'}"
+                                                       Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                       Visibility="{PluginStatus Plugin=PlayniteAchievements, Path=IsInstalled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                                            <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Total}"
+                                                       Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                       Visibility="{PluginStatus Plugin=PlayniteAchievements, Path=IsInstalled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                                        </StackPanel>
+                                        <!-- Percentage Text -->
+                                        <TextBlock Text="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, StringFormat='{}{0}%'}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                   FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   Foreground="{DynamicResource GlyphLightBrush}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   Visibility="{PluginStatus Plugin=PlayniteAchievements, Status=Installed}" />
+                                        <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Percent, StringFormat='{}{0}%'}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}" FontSize="13"
+                                                   FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   Foreground="{DynamicResource GlyphLightBrush}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   Visibility="{PluginStatus Plugin=PlayniteAchievements, Path=IsInstalled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                                    </Grid>
+                                    <!-- Progress Bar with rounded geometry -->
+                                    <ProgressBar Grid.Row="1" Height="6" Minimum="0" Maximum="100"
+                                                 Value="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, FallbackValue={PluginSettings Plugin=SuccessStory, Path=Percent, FallbackValue=0}}"
+                                                 Foreground="{DynamicResource GlyphBrush}" Background="#40000000" />
+                                </Grid>
+                            </Border>
 
-                                <StackPanel Margin="50,0,0,0"
-                                            Visibility="{PluginSettings Plugin=HowLongToBeat, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
-                                    <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                               FontFamily="{DynamicResource FontTitilliumWebBold}"
-                                               Text="HLTB"
-                                               Margin="0,0,0,10" />
-                                    <ContentControl x:Name="HowLongToBeat_PluginProgressBar" MaxHeight="28" MaxWidth="280"/>
-                                </StackPanel>
+                            <!-- HowLongToBeat Stats Bar -->
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,0,0,12"
+                                        Visibility="{PluginSettings Plugin=HowLongToBeat, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Style.Triggers>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <ContentControl x:Name="HowLongToBeat_PluginProgressBar" MaxHeight="30" MaxWidth="500" />
                             </StackPanel>
 
                             <Label Name="PART_ElemAgeRating" Content="{DynamicResource LOCAgeRatingLabel}"
@@ -491,6 +707,15 @@
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
                         </Trigger>
+
+                        <!-- Focus Redirection when returning from running game -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsRunning}" Value="False" />
+                                <Condition Binding="{Binding Visibility, ElementName=PART_ElemGameStatus}" Value="Collapsed" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=PART_ButtonContext}" />
+                        </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

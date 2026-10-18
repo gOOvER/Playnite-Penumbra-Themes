@@ -2,6 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                    xmlns:commands="clr-namespace:Playnite.Commands;assembly=Playnite"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
                     mc:Ignorable="d">
 
     <Style TargetType="{x:Type Main}">
@@ -105,10 +107,9 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="100" />
                                 </Grid.ColumnDefinitions>
-
-
 
                                 <FilterPresetSelector x:Name="PART_FilterPresetSelector" Grid.Column="1" Margin="0,0,50,0" />
 
@@ -148,9 +149,32 @@
                                        VerticalAlignment="Center" Margin="20,0,20,0"
                                        Grid.Column="4"/>
 
+                                <!-- UniPlaySong Media Player Toggle Button -->
+                                <ToggleButtonEx x:Name="ButtonUniPlaySong" VerticalAlignment="Center"
+                                                Style="{DynamicResource ToggleButtonTopFilter}"
+                                                Margin="10,0,10,0" Height="48" Width="48"
+                                                Grid.Column="5"
+                                                ToolTip="UniPlaySong Media Player">
+                                    <ToggleButton.Content>
+                                        <TextBlock Text="&#xE189;" FontFamily="Segoe MDL2 Assets"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextBrush}" FontSize="22" />
+                                    </ToggleButton.Content>
+                                    <ToggleButton.Style>
+                                        <Style TargetType="ToggleButton" BasedOn="{StaticResource ToggleButtonTopFilter}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{PluginStatus Plugin=UniPlaySong.a1b2c3d4-e5f6-7890-abcd-ef1234567890, Status=Installed}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ToggleButton.Style>
+                                </ToggleButtonEx>
+
                                 <ButtonEx x:Name="PART_ButtonNotifications" VerticalAlignment="Center"
                                           Margin="10,0,10,0" Height="48" Width="48"
-                                          Grid.Column="5">
+                                          Grid.Column="6">
                                     <Button.Content>
                                         <Grid>
                                             <TextBlock Text="&#xeea3;" FontFamily="{StaticResource FontIcoFont}"
@@ -175,7 +199,7 @@
                                 <ButtonEx x:Name="PART_ButtonMainMenu" VerticalAlignment="Center"
                                           Style="{DynamicResource ButtonTopMenu}"
                                           Margin="10,0,10,0" Height="48"
-                                          Grid.Column="6">
+                                          Grid.Column="7">
                                     <Button.Content>
                                         <Image RenderOptions.BitmapScalingMode="Fant" Margin="2"
                                            Source="{ThemeFile 'Images/applogo_clean.png'}" />
@@ -363,6 +387,101 @@
                         <GameStatus x:Name="PART_ElemGameStatus" Grid.RowSpan="3"
                                         HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0">
                         </GameStatus>
+
+                        <!-- UniPlaySong Player Modal Overlay -->
+                        <Grid x:Name="UniPlaySongOverlay" Grid.RowSpan="3" Panel.ZIndex="100"
+                              Background="#90000000"
+                              Visibility="{Binding IsChecked, ElementName=ButtonUniPlaySong, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <ContentControl Style="{DynamicResource UniPlaySongWindowStyle}" />
+                        </Grid>
+
+                        <!-- Now Playing Toast Notification (UniPlaySong) -->
+                        <Grid MaxWidth="440" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40,30,0,0"
+                              Panel.ZIndex="200" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform />
+                            </Grid.RenderTransform>
+                            <Grid.Style>
+                                <Style TargetType="Grid">
+                                    <Setter Property="Opacity" Value="0" />
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{PluginStatus Plugin=UniPlaySong.a1b2c3d4-e5f6-7890-abcd-ef1234567890, Status=Installed}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{PluginSettings Plugin=UniPlaySong, Path=IsMusicChanged}" Value="True">
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0" />
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.3" BeginTime="0:0:0.5">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" From="-40" To="0" Duration="0:0:0.4" BeginTime="0:0:0.5">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.3" BeginTime="0:0:8">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseIn" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" From="0" To="-40" Duration="0:0:0.4" BeginTime="0:0:8">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseIn" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+
+                            <!-- Frosted Glass Card with 8px rounded corners -->
+                            <Border Background="#E6101422" BorderBrush="{DynamicResource InfoBoxBorderBrush}"
+                                    BorderThickness="1.5" CornerRadius="{DynamicResource ControlCornerRadius}"
+                                    Effect="{DynamicResource DropShadowWindowStyle}" Padding="10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Height="52" Width="52"
+                                            CornerRadius="{DynamicResource ControlCornerRadius}"
+                                            Background="#40000000" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock Text="&#xE189;" FontFamily="Segoe MDL2 Assets" FontSize="24"
+                                                       Opacity="0.2" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Image Source="{PluginSettings Plugin=UniPlaySong, Path=NowPlayingAlbumArtPath}"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" />
+                                        </Grid>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                            <TextBlock Text="&#x25CF; " Foreground="{DynamicResource GlyphColor}" FontSize="10" VerticalAlignment="Center" />
+                                            <TextBlock Text="NOW PLAYING" Style="{DynamicResource TextBlockBaseStyle}"
+                                                       FontSize="11" FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                       Foreground="{DynamicResource GlyphLightBrush}" />
+                                        </StackPanel>
+                                        <TextBlock Text="{PluginSettings Plugin=UniPlaySong, Path=NowPlayingTitle}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontFamily="{DynamicResource FontTitilliumWebBold}"
+                                                   FontSize="15" TextTrimming="CharacterEllipsis" Margin="0,0,0,1" />
+                                        <TextBlock Text="{PluginSettings Plugin=UniPlaySong, Path=NowPlayingArtist}"
+                                                   Style="{DynamicResource TextBlockBaseStyle}"
+                                                   FontSize="13" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
 
                     </Grid>
                     <ControlTemplate.Triggers>

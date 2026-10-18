@@ -129,15 +129,24 @@
 
     <!-- Effects -->
     <sys:Double x:Key="HoverBackgroundOpacity">0.6</sys:Double>
-    <DropShadowEffect x:Key="TextDropShadow" x:Shared="False" BlurRadius="4" ShadowDepth="0" Color="Black" RenderingBias="Quality" Opacity="0.55"/>
+    <DropShadowEffect x:Key="TextDropShadow" BlurRadius="4" ShadowDepth="2" Direction="315" Color="Black" RenderingBias="Quality" Opacity="0.85"/>
+    <DropShadowEffect x:Key="DropShadowWindowStyle" Color="Black" BlurRadius="12" ShadowDepth="2" Direction="270" RenderingBias="Quality" Opacity="0.7" />
     <sys:Double x:Key="DropShadowRadius">22</sys:Double>
     <sys:Double x:Key="DropShadowOpacity">0.75</sys:Double>
-    <DropShadowEffect x:Key="DefaultDropShadow" x:Shared="False" BlurRadius="{DynamicResource DropShadowRadius}" ShadowDepth="0" Color="Black" RenderingBias="Performance" Opacity="{DynamicResource DropShadowOpacity}"/>
+    <DropShadowEffect x:Key="DefaultDropShadow" BlurRadius="{DynamicResource DropShadowRadius}" ShadowDepth="0" Color="Black" RenderingBias="Performance" Opacity="{DynamicResource DropShadowOpacity}"/>
     <Thickness x:Key="DropShadowThickness" 
                Left="{StaticResource DropShadowRadius}" 
                Top="{StaticResource DropShadowRadius}" 
                Right="{StaticResource DropShadowRadius}" 
                Bottom="{StaticResource DropShadowRadius}"/>
+
+    <!-- Theme Option Defaults -->
+    <sys:Boolean x:Key="ShowTimePlayed">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowLastActivity">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowCompletionStatus">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowMediaPlayerButton">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowTopPanelMusic">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowNowPlayingNotification">True</sys:Boolean>
     
     <!-- Fading Brushes -->
     <LinearGradientBrush x:Key="LeftFadingBrush" StartPoint="0,0" EndPoint="1,0.1" RenderOptions.BitmapScalingMode="LowQuality" RenderOptions.CachingHint="Cache">

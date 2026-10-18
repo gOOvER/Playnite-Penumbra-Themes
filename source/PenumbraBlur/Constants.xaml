@@ -96,8 +96,8 @@
         <GradientStop Color="Black" Offset="1"/>
     </LinearGradientBrush>
 
-    <BlurEffect x:Key="DefaultBlur" x:Shared="False" Radius="50" KernelType="Gaussian" RenderingBias="Performance"/>
-    <DropShadowEffect x:Key="DefaultDropShadow" x:Shared="False" ShadowDepth="0" Color="Black" Opacity="0.75" RenderingBias="Performance" BlurRadius="20"/>
+    <BlurEffect x:Key="DefaultBlur" Radius="50" KernelType="Gaussian" RenderingBias="Performance"/>
+    <DropShadowEffect x:Key="DefaultDropShadow" ShadowDepth="0" Color="Black" Opacity="0.75" RenderingBias="Performance" BlurRadius="20"/>
 
     <ImageBrush x:Key="BottomDropShadowBrush" ImageSource="{ThemeFile 'Images/bottomDropShadow.png'}"/>
     <ImageBrush x:Key="TopDropShadowBrush" ImageSource="{ThemeFile 'Images/topDropShadow.png'}"/>
@@ -110,4 +110,80 @@
     <sys:Boolean x:Key="UseAbsoluteExtraMetadataPath">false</sys:Boolean>
     <sys:String x:Key="ExtraMetadataPath"></sys:String>
     <!--region end-->
+
+    <!-- Text & Window DropShadows -->
+    <DropShadowEffect x:Key="TextDropShadow" Color="Black" BlurRadius="4" ShadowDepth="2" Direction="315" RenderingBias="Quality" Opacity="0.85" />
+    <DropShadowEffect x:Key="DropShadowWindowStyle" Color="Black" BlurRadius="12" ShadowDepth="2" Direction="270" RenderingBias="Quality" Opacity="0.7" />
+
+    <!-- Segmented InfoBox Geometry & Brushes -->
+    <CornerRadius x:Key="InfoBoxCorner">8</CornerRadius>
+    <CornerRadius x:Key="InfoBoxCornerTop">8,8,0,0</CornerRadius>
+    <CornerRadius x:Key="InfoBoxCornerBottom">0,0,8,8</CornerRadius>
+    <CornerRadius x:Key="InfoBoxCornerLeft">8,0,0,8</CornerRadius>
+    <CornerRadius x:Key="InfoBoxCornerRight">0,8,8,0</CornerRadius>
+
+    <SolidColorBrush x:Key="InfoBoxHeaderBrush" Color="#60101422" />
+    <SolidColorBrush x:Key="InfoBoxContentBrush" Color="#80182033" />
+    <SolidColorBrush x:Key="InfoBoxBorderBrush" Color="#2AFFFFFF" />
+    <SolidColorBrush x:Key="Translucent05Brush" Color="#25000000" />
+    <SolidColorBrush x:Key="Translucent10Brush" Color="#45000000" />
+    <SolidColorBrush x:Key="CheckedBrush" Color="#1fb2b2" />
+    <SolidColorBrush x:Key="UncheckedBrush" Color="#555555" />
+    <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#40000000" />
+    <SolidColorBrush x:Key="ScoreGoodBrush" Color="#3bb346" />
+    <SolidColorBrush x:Key="ScoreOkBrush" Color="#d4ac0d" />
+    <SolidColorBrush x:Key="ScoreBadBrush" Color="#cb4335" />
+
+    <!-- InfoBox Border Style for Segmented Cards -->
+    <Style x:Key="InfoBox" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource InfoBoxContentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="Top">
+                <Setter Property="Height" Value="28" />
+                <Setter Property="CornerRadius" Value="{DynamicResource InfoBoxCornerTop}" />
+                <Setter Property="Background" Value="{DynamicResource InfoBoxHeaderBrush}" />
+                <Setter Property="BorderThickness" Value="1,1,1,0" />
+            </Trigger>
+            <Trigger Property="Tag" Value="Bottom">
+                <Setter Property="Height" Value="34" />
+                <Setter Property="CornerRadius" Value="{DynamicResource InfoBoxCornerBottom}" />
+                <Setter Property="Background" Value="{DynamicResource InfoBoxContentBrush}" />
+                <Setter Property="BorderThickness" Value="1,0,1,1" />
+            </Trigger>
+            <Trigger Property="Tag" Value="Full">
+                <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+                <Setter Property="Background" Value="{DynamicResource InfoBoxContentBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Trigger>
+            <Trigger Property="Tag" Value="Left">
+                <Setter Property="CornerRadius" Value="{DynamicResource InfoBoxCornerLeft}" />
+                <Setter Property="Background" Value="{DynamicResource InfoBoxHeaderBrush}" />
+                <Setter Property="BorderThickness" Value="1,1,0,1" />
+            </Trigger>
+            <Trigger Property="Tag" Value="Right">
+                <Setter Property="CornerRadius" Value="{DynamicResource InfoBoxCornerRight}" />
+                <Setter Property="Background" Value="{DynamicResource InfoBoxContentBrush}" />
+                <Setter Property="BorderThickness" Value="0,1,1,1" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Theme Option Defaults -->
+    <sys:Boolean x:Key="ShowReleaseYear">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowDeveloper">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowPublisher">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowTimePlayed">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowLastActivity">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowCompletionStatus">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowAchievementsBar">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowCriticScore">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowGenres">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowHLTBBar">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowMediaPlayerButton">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowNowPlayingNotification">True</sys:Boolean>
+    <sys:Boolean x:Key="EnableFocusRedirection">True</sys:Boolean>
 </ResourceDictionary>

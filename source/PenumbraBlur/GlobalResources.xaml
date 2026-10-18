@@ -19,6 +19,7 @@
     <FontFamily x:Key="FontTitilliumWebLight">/Fonts/TitilliumWeb-Light.ttf#Titillium Web</FontFamily>
     <FontFamily x:Key="FontTitilliumWebBold">/Fonts/TitilliumWeb-Bold.ttf#Titillium Web</FontFamily>
     <FontFamily x:Key="FontIcoFont">/Fonts/icofont.ttf#icofont</FontFamily>
+    <FontFamily x:Key="CommonFont">/Fonts/font.ttf#font</FontFamily>
 
     <pcon:BidirectionalEnumAndNumberConverter x:Key="BidirectionalEnumAndNumberConverter" />
     <pcon:BooleanToHiddenConverter x:Key="BooleanToHiddenConverter" />

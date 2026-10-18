@@ -1,12 +1,14 @@
 # Penumbra Themes Suite for Playnite
 
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/gOOvER/Playnite-Penumbra-Themes?style=flat-square)](https://github.com/gOOvER/Playnite-Penumbra-Themes/releases)
 [![Website](https://img.shields.io/badge/playnite.goover.dev-Showcase%20%26%20Downloads-ea8024?style=flat-square&logo=googlechrome&logoColor=white)](https://playnite.goover.dev)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg?style=flat-square)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-F16061?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
 
-A collection of modern, sleek, and high-performance desktop themes for [Playnite](https://playnite.link/).
+A collection of modern, sleek, and high-performance desktop and fullscreen themes for [Playnite](https://playnite.link/).
 
-🌐 **Official Showcase & Direct Downloads**: [https://playnite.goover.dev/](https://playnite.goover.dev/)
+🌐 **Official Showcase & Direct Downloads**: [https://playnite.goover.dev/](https://playnite.goover.dev/)  
+[GitHub Repository](https://github.com/gOOvER/Playnite-Penumbra-Themes) | [Issue Tracker](https://github.com/gOOvER/Playnite-Penumbra-Themes/issues)
 
 ## Themes in this Suite
 
@@ -37,9 +39,11 @@ cd source
 
 ## Support & Donate
 
-If you enjoy these themes and want to support their ongoing development, feel free to buy me a coffee:
+If you enjoy these themes and want to support their ongoing development, feel free to support on Ko-fi:
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20gOOvER-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
+ 
+Direct link: [https://ko-fi.com/goover](https://ko-fi.com/goover)
 
 ## License
 

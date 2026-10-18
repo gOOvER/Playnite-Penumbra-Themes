@@ -152,4 +152,15 @@
 
     <ScaleTransform x:Key="UniformScaleTransform" ScaleY="{Binding ScaleX, RelativeSource={RelativeSource Self}}"/>
 
+    <!-- Directional Text Drop Shadow & Window Drop Shadow -->
+    <DropShadowEffect x:Key="TextDropShadow" BlurRadius="4" ShadowDepth="2" Direction="315" Color="Black" RenderingBias="Quality" Opacity="0.85"/>
+    <DropShadowEffect x:Key="DropShadowWindowStyle" Color="Black" BlurRadius="12" ShadowDepth="2" Direction="270" RenderingBias="Quality" Opacity="0.7" />
+
+    <!-- Theme Option Defaults -->
+    <sys:Boolean x:Key="ShowTimePlayed">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowLastActivity">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowCompletionStatus">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowMediaPlayerButton">True</sys:Boolean>
+    <sys:Boolean x:Key="ShowNowPlayingNotification">True</sys:Boolean>
+
 </ResourceDictionary>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Application x:Class="Playnite.FullscreenApp.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
   <Application.Resources>
     <ResourceDictionary>
@@ -42,6 +42,7 @@
         <ResourceDictionary Source="Views/NotificationsMenu.xaml" />
         <ResourceDictionary Source="Views/SettingsMenus.xaml" />
         <ResourceDictionary Source="Views/TextInput.xaml" />
+        <ResourceDictionary Source="Views/Addons/UniPlaySong.xaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>

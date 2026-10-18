@@ -39,3 +39,7 @@ Constants:
 - GridSourceSelectorAlignment: SourceSelector horizontal alignment
 - GridViewStatusBanner: Status banner visibility
 - GridViewShowCommunityRating: Show community rating
+#
+- UniPlaySong (Music Player)
+- ShowMediaPlayerButton: Show UniPlaySong media player button in the top bar
+- ShowNowPlayingNotification: Show animated toast notification on music track change
