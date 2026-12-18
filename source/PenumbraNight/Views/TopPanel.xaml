@@ -221,7 +221,7 @@
                                     <Grid SnapsToDevicePixels="True">
                                         <ProgressBar Name="PART_ProgressGlobal"
                                                      Background="Transparent"
-                                                     Foreground="{DynamicResource NormalBrush}"
+                                                     Foreground="{DynamicResource ProgressbarBrush}"
                                                      BorderThickness="0"
                                                      SnapsToDevicePixels="True">
                                             <ProgressBar.Template>
@@ -230,7 +230,7 @@
                                                         <Border x:Name="PART_Track" Background="Transparent" />
                                                         <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
                                                                 Background="{TemplateBinding Foreground}"
-                                                                Opacity="0.65"
+                                                                Opacity="0.85"
                                                                 CornerRadius="{DynamicResource ControlCornerRadius}" />
                                                         <Border x:Name="IndeterminateBar" HorizontalAlignment="Left"
                                                                 Width="140"
@@ -245,7 +245,7 @@
                                                     <ControlTemplate.Triggers>
                                                         <Trigger Property="IsIndeterminate" Value="True">
                                                             <Setter TargetName="PART_Indicator" Property="Visibility" Value="Collapsed" />
-                                                            <Setter TargetName="IndeterminateBar" Property="Opacity" Value="0.65" />
+                                                            <Setter TargetName="IndeterminateBar" Property="Opacity" Value="0.85" />
                                                             <Trigger.EnterActions>
                                                                 <BeginStoryboard Name="IndeterminateStoryboard">
                                                                     <Storyboard RepeatBehavior="Forever">

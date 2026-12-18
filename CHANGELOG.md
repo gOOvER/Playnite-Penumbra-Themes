@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Penumbra Dawn & Penumbra Night (Desktop)**: Redesigned the Game Details header area below the title (`PART_TextDisplayName`) to match the reference card design. Added a dedicated subtitle row displaying `ReleaseYear • Developer(s)` and a separated badge row featuring the game's score pill (`#28A745` background with 8px rounded corners), genre pills, tag pills, and favorite badge.
 - **Top Panel Global Progress Bar Redesign**:
   - **Penumbra Dawn & Penumbra Night (Desktop)**: Restyled the global progress bar (`PART_ProgressGlobal`) and cancel button (`PART_ButtonProgressCancel`) to match the rounded `#660a0e1e` filter toggle pill (`CornerRadius="{DynamicResource ControlCornerRadius}"`, 8px rounded corners, borderless design). Added high-contrast semibold text with directional drop shadows and a subtle indeterminate indicator pulse for improved legibility over dark and colorful backgrounds. Container visibility dynamically tracks active background progress operations.
+
+### Fixed
+- **Top Panel Progress Bar Contrast (Penumbra Dawn & Penumbra Night)**: Switched `PART_ProgressGlobal` foreground from `NormalBrush` (which blended into the dark pill background) to `GlyphBrush` (Dawn) and `ProgressbarBrush` (Night) at `0.85` opacity so active progress fill is clearly visible.
 - **Top Panel Player Polish**:
   - Removed duplicate theme player buttons from `TopPanel.xaml`, allowing UniPlaySong's native top panel controls and status indicators to display cleanly without redundancy or layout crowding.
 
