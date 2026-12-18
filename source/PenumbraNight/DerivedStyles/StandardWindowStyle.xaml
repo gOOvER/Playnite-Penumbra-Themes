@@ -14,7 +14,7 @@
         <Setter Property="TextOptions.TextRenderingMode" Value="Auto" />
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
-                <WindowChrome CaptionHeight="25" CornerRadius="0" ResizeBorderThickness="4"
+                <WindowChrome CaptionHeight="34" CornerRadius="8" ResizeBorderThickness="4"
                               NonClientFrameEdges="None" UseAeroCaptionButtons="False" GlassFrameThickness="0"/>
             </Setter.Value>
         </Setter>
@@ -25,23 +25,25 @@
                         <sys:Boolean x:Key="True">True</sys:Boolean>
                     </ControlTemplate.Resources>
                     <AdornerDecorator>
-                        <Border Background="{DynamicResource BackgroundImage}" CornerRadius="0">
-                            <Border x:Name="WindowBorder" BorderBrush="{DynamicResource PopupBorderBrush}" CornerRadius="0"
+                        <Border Background="{DynamicResource BackgroundImage}" CornerRadius="8">
+                            <Border x:Name="WindowBorder" BorderBrush="{DynamicResource PopupBorderBrush}" CornerRadius="8"
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     Background="{TemplateBinding Background}">
                                 <Grid>
-                                    <ContentPresenter Margin="0,25,0,0"/>
-                                    <DockPanel DockPanel.Dock="Top" LastChildFill="False">
-                                        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
-                                            <TextBlock Text="{TemplateBinding Title}" DockPanel.Dock="Left" Margin="10,3,0,0" VerticalAlignment="Center"
-                                                       Opacity="0.75" Style="{DynamicResource BaseTextBlockStyle}" x:Name="PART_TextTitle" />
-                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,3,5,0">
+                                    <ContentPresenter Margin="0,35,0,0"/>
+                                    <Border Height="35" VerticalAlignment="Top" BorderThickness="0,0,0,1"
+                                            BorderBrush="{DynamicResource NormalBorderBrush}"
+                                            Background="#14000000" CornerRadius="8,8,0,0">
+                                        <DockPanel LastChildFill="False">
+                                            <TextBlock Text="{TemplateBinding Title}" DockPanel.Dock="Left" Margin="14,0,0,0" VerticalAlignment="Center"
+                                                       Opacity="0.92" FontWeight="SemiBold" Style="{DynamicResource BaseTextBlockStyle}" x:Name="PART_TextTitle" />
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,6,0" VerticalAlignment="Center">
                                                 <Button Style="{DynamicResource WindowBarButton}" Content="0" x:Name="PART_ButtonMinimize"/>
                                                 <Button Style="{DynamicResource WindowBarButton}" Content="1" x:Name="PART_ButtonMaximize" />
                                                 <Button Style="{DynamicResource WindowBarButton}" Content="r" x:Name="PART_ButtonClose"/>
                                             </StackPanel>
                                         </DockPanel>
-                                    </DockPanel>
+                                    </Border>
                                 </Grid>
                             </Border>
                         </Border>
