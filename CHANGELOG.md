@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Dialog Window & Button Polish (Penumbra Night & Penumbra Dawn)**:
   - Switched standard `Button` foreground from `GlyphBrush` to high-contrast `TextBrush` with subtle `NormalBorderBrush` framing and `IsDefault` accent border highlight (`GlyphBrush`) so dialog buttons (`Save`, `Cancel`, `Download Metadata`, etc.) are crisp and readable.
-  - Upgraded `StandardWindowStyle` dialog windows (`Edit Game Details`, `Settings`, etc.) to a spacious 35px rounded title bar (`CornerRadius="8"`) with subtle bottom divider and semibold title text.
+  - Upgraded `StandardWindowStyle` dialog windows (`Edit Game Details`, `Settings`, etc.) to a 2-row grid layout with a spacious 34px rounded title bar (`CornerRadius="8"`) that cleanly collapses on titleless progress dialogs so header borders never overlap content.
   - Improved `TabItem` contrast in **Penumbra Night** (`TextBrush` + semibold on selected tabs, dimmed inactive tabs) for cleaner dialog navigation.
 
 ## [1.5.0] - 2026-12-18

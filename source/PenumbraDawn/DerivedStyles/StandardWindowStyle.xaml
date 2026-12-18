@@ -30,8 +30,11 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Background="{TemplateBinding Background}">
                             <Grid>
-                                <ContentPresenter Margin="0,35,0,0"/>
-                                <Border Height="35" VerticalAlignment="Top" BorderThickness="0,0,0,1"
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border x:Name="TitleBarBorder" Grid.Row="0" Height="34" BorderThickness="0,0,0,1"
                                         BorderBrush="{DynamicResource NormalBorderBrush}"
                                         Background="#14000000" CornerRadius="8,8,0,0">
                                     <DockPanel LastChildFill="False">
@@ -44,10 +47,17 @@
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
+                                <ContentPresenter Grid.Row="1"/>
                             </Grid>
                         </Border>
                     </AdornerDecorator>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Title" Value="">
+                            <Setter TargetName="TitleBarBorder" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="Title" Value="{x:Null}">
+                            <Setter TargetName="TitleBarBorder" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter Property="Content" Value="2" TargetName="PART_ButtonMaximize"/>
                             <Setter Property="Padding" Value="8" TargetName="WindowBorder"/>
