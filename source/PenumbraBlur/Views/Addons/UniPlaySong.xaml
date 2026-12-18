@@ -6,10 +6,6 @@
                     xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
                     mc:Ignorable="d">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="{ThemeFile 'Constants.xaml'}" />
-    </ResourceDictionary.MergedDictionaries>
-
     <!-- UniPlaySong Player Overlay Window Style -->
     <Style x:Key="UniPlaySongWindowStyle" TargetType="ContentControl">
         <Setter Property="Focusable" Value="False" />

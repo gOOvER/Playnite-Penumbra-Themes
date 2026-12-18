@@ -6,6 +6,10 @@
                     xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
                     mc:Ignorable="d">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="{ThemeFile 'Views/Addons/UniPlaySong.xaml'}" />
+    </ResourceDictionary.MergedDictionaries>
+
     <Style TargetType="{x:Type Main}">
         <Setter Property="Template">
             <Setter.Value>
