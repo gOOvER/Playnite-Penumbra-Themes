@@ -1285,17 +1285,21 @@
                                 <Button HorizontalAlignment="Left" Height="40" Margin="0,6,0,0"
                                         Padding="5"
                                         Style="{StaticResource FloatButtonStyle}"
-                                        >
+                                        Visibility="{PluginSettings Plugin=HowLongToBeat, Path=HasData, FallbackValue={x:Static Visibility.Collapsed}}">
                                     <StackPanel Orientation="Horizontal">
                                         <Viewbox MaxHeight="25">
                                             <ContentControl x:Name="HowLongToBeat_PluginButton">
                                                 <ContentControl.Resources>
                                                     <Style TargetType="Button">
                                                         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                                        <Setter Property="Background" Value="Transparent"/>
+                                                        <Setter Property="Cursor" Value="Hand"/>
                                                         <Setter Property="Template">
                                                             <Setter.Value>
                                                                 <ControlTemplate TargetType="Button">
-                                                                    <ContentPresenter/>
+                                                                    <Border Background="Transparent">
+                                                                        <ContentPresenter/>
+                                                                    </Border>
                                                                 </ControlTemplate>
                                                             </Setter.Value>
                                                         </Setter>

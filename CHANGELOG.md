@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **HowLongToBeat Floating Sidebar Button (Penumbra Dawn)**: Automatically hide the floating `HowLongToBeat` button when a game has no HLTB data (`HasData == false`, matching `GameActivity`) and make the inner button template hit-testable (`Background="Transparent"`, `Cursor="Hand"`) so clicks reliably open the HLTB window when data is present.
+
 ### Added
 - **Dedicated Tags Tab & Localized Language Tab (Penumbra Night & Penumbra Dawn)**: Moved the cluttered tag pill list out of the game hero header into a dedicated **Tags** (`LOCTagsLabel`) tab and localized the `CheckLocalizations` tab header via `LOCSettingsLanguageLabel` (`Sprache` / `Language`).
 - **NiteSteam Integration (Penumbra Night & Penumbra Dawn)**: Embedded both the clickable `NiteSteam_NiteSteamBadges` pill bar at the top of the Game Description tab and a dedicated **NiteSteam** tab (`NiteSteam_NiteSteamHubPanel`) right next to the DLC tab (auto-hidden when NiteSteam has no data).
