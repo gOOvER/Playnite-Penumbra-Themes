@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **NiteSteam Integration (Penumbra Night & Penumbra Dawn)**: Embedded both the clickable `NiteSteam_NiteSteamBadges` pill bar at the top of the Game Description tab and a dedicated **NiteSteam** tab (`NiteSteam_NiteSteamHubPanel`) right next to the DLC tab (auto-hidden when NiteSteam has no data).
+- **Details Panel Section Dividers (Penumbra Night)**: Grouped the left Details metadata card into 3 cleanly separated sections (*Library & Install*, *Metadata & Localization*, *Classification, Tags & Links*) with crisp 1px horizontal `PanelSeparatorBrush` dividers.
 
 ### Changed
 - **Dialog Window & Button Polish (Penumbra Night & Penumbra Dawn)**:

@@ -419,14 +419,14 @@
 
 
                                             <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,7,10,15" Padding="14,10,14,14" VerticalAlignment="Top">
-                                                <GridEx Margin="0,5,0,10"
-                                                ColumnCount="2" StarColumns="1"
-                                                RowCount="23" AutoLayoutColumns="2">
-                                                    <Grid.Resources>
+                                                <StackPanel>
+                                                    <StackPanel.Resources>
                                                         <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
-                                                    </Grid.Resources>
+                                                    </StackPanel.Resources>
 
-                                                    <Label Name="PART_ElemInstallDirectory" Content="{DynamicResource LOCGameInstallDirTitle}" />
+                                                    <!-- Section 1: Library & Install -->
+                                                    <GridEx Margin="0,2,0,2" ColumnCount="2" StarColumns="1" RowCount="4" AutoLayoutColumns="2">
+                                                        <Label Name="PART_ElemInstallDirectory" Content="{DynamicResource LOCGameInstallDirTitle}" />
                                                     <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center">
                                                         <Button.Template>
                                                             <ControlTemplate TargetType="Button">
@@ -458,7 +458,12 @@
                                                             </ItemsPanelTemplate>
                                                         </ItemsControl.ItemsPanel>
                                                     </ItemsControl>
+                                                    </GridEx>
 
+                                                    <Border Height="1" Background="{DynamicResource PanelSeparatorBrush}" Opacity="0.45" Margin="0,8,0,8" />
+
+                                                    <!-- Section 2: Metadata & Localization -->
+                                                    <GridEx Margin="0,2,0,2" ColumnCount="2" StarColumns="1" RowCount="6" AutoLayoutColumns="2">
                                                     <Label Name="PART_ElemGenres" Content="{DynamicResource LOCGenreLabel}" />
                                                     <ItemsControl Name="PART_ItemsGenres">
                                                         <ItemsControl.Resources>
@@ -503,7 +508,12 @@
                                                                 Visibility="{PluginSettings Plugin=SystemChecker, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
                                                         <ContentControl x:Name="SystemChecker_PluginButton" Margin="0,0,8,0"/>
                                                     </StackPanel>
+                                                    </GridEx>
 
+                                                    <Border Height="1" Background="{DynamicResource PanelSeparatorBrush}" Opacity="0.45" Margin="0,8,0,8" />
+
+                                                    <!-- Section 3: Classification, Tags & Links -->
+                                                    <GridEx Margin="0,2,0,4" ColumnCount="2" StarColumns="1" RowCount="13" AutoLayoutColumns="2">
                                                     <Label Name="PART_ElemCategories" Content="{DynamicResource LOCGameCategoriesTitle}" />
                                                     <ItemsControl Name="PART_ItemsCategories">
                                                         <ItemsControl.Resources>
@@ -604,6 +614,7 @@
                                                     <Label Name="PART_ElemLinks" Content="{DynamicResource LOCLinksLabel}" />
                                                     <ItemsControl Name="PART_ItemsLinks" />
                                                 </GridEx>
+                                                </StackPanel>
                                             </Border>
                                         </StackPanel>
 
