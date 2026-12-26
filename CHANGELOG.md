@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **NiteSteam Integration (Penumbra Night & Penumbra Dawn)**: Embedded the clickable `NiteSteam_NiteSteamBadges` pill bar at the top of the Game Description tab (auto-hidden when NiteSteam has no data).
+- **NiteSteam Integration (Penumbra Night & Penumbra Dawn)**: Embedded both the clickable `NiteSteam_NiteSteamBadges` pill bar at the top of the Game Description tab and a dedicated **NiteSteam** tab (`NiteSteam_NiteSteamHubPanel`) right next to the DLC tab (auto-hidden when NiteSteam has no data).
 
 ### Changed
 - **Dialog Window & Button Polish (Penumbra Night & Penumbra Dawn)**:
