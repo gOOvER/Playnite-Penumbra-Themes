@@ -1697,24 +1697,6 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
 
-                                                <!-- Tags Pills -->
-                                                <ItemsControl ItemsSource="{Binding Game.Game.Tags}">
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <WrapPanel Orientation="Horizontal"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <Border Background="#18FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
-                                                                    BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="0,0,6,4">
-                                                                <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}"
-                                                                           Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center"/>
-                                                            </Border>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-
                                                 <!-- Favorite Star Badge -->
                                                 <Border Background="#25FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
                                                         BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="0,0,6,4"
@@ -1811,9 +1793,10 @@
 
                                             <Separator Background="{DynamicResource PanelSeparatorBrush}" />
 
-                                            <GridEx Margin="0,5,0,10"
+                                            <!-- Section 1: Play Activity, Library & Install -->
+                                            <GridEx Margin="0,5,0,2"
                                                 ColumnCount="2" StarColumns="1"
-                                                RowCount="26" AutoLayoutColumns="2">
+                                                RowCount="8" AutoLayoutColumns="2">
                                                 <Grid.Resources>
                                                     <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
                                                 </Grid.Resources>
@@ -1863,6 +1846,18 @@
                                                     </ItemsControl.ItemsPanel>
                                                 </ItemsControl>
 
+                                            </GridEx>
+
+                                            <Border Height="1" Background="{DynamicResource PanelSeparatorBrush}" Margin="0,8,0,6" />
+
+                                            <!-- Section 2: Metadata & Localization -->
+                                            <GridEx Margin="0,2,0,2"
+                                                ColumnCount="2" StarColumns="1"
+                                                RowCount="6" AutoLayoutColumns="2">
+                                                <Grid.Resources>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
+                                                </Grid.Resources>
+
                                                 <Label Name="PART_ElemGenres" Content="{DynamicResource LOCGenreLabel}" />
                                                 <ItemsControl Name="PART_ItemsGenres">
                                                     <ItemsControl.Resources>
@@ -1908,6 +1903,18 @@
                                                             Visibility="{PluginSettings Plugin=SystemChecker, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
                                                     <ContentControl x:Name="SystemChecker_PluginButton" Margin="0,0,8,0"/>
                                                 </StackPanel>
+
+                                            </GridEx>
+
+                                            <Border Height="1" Background="{DynamicResource PanelSeparatorBrush}" Margin="0,8,0,6" />
+
+                                            <!-- Section 3: Classification, Tags & Links -->
+                                            <GridEx Margin="0,2,0,10"
+                                                ColumnCount="2" StarColumns="1"
+                                                RowCount="12" AutoLayoutColumns="2">
+                                                <Grid.Resources>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
+                                                </Grid.Resources>
 
                                                 <Label Name="PART_ElemCategories" Content="{DynamicResource LOCGameCategoriesTitle}" />
                                                 <ItemsControl Name="PART_ItemsCategories">
@@ -2150,6 +2157,36 @@
                                             <TabItem Header="Languages" Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
                                                 <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="14,12,14,12">
                                                     <ContentControl x:Name="CheckLocalizations_PluginListLanguages" VerticalAlignment="Top"/>
+                                                </Border>
+                                            </TabItem>
+                                            <TabItem Header="{DynamicResource LOCTagsLabel}">
+                                                <TabItem.Style>
+                                                    <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Game.Game.Tags.Count, FallbackValue=0}" Value="0">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TabItem.Style>
+                                                <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="14,12,14,12">
+                                                    <ItemsControl ItemsSource="{Binding Game.Game.Tags}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border Background="#22FFFFFF" BorderBrush="{DynamicResource PanelSeparatorBrush}"
+                                                                        BorderThickness="1" CornerRadius="8" Padding="10,4" Margin="0,0,8,8">
+                                                                    <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}"
+                                                                               Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
                                                 </Border>
                                             </TabItem>
                                             <TabItem Header="{DynamicResource LOC_NewsViewer_NewsViewerControl_NewsLabel}">
