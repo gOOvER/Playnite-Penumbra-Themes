@@ -2080,7 +2080,7 @@
                                             </TabItem>
                                             <TabItem Header="DLC" Visibility="{PluginSettings Plugin=CheckDlc, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
                                                 <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="12,10,12,10">
-                                                    <ContentControl x:Name="CheckDlc_PluginListDlcAll" Height="480" VerticalAlignment="Top">
+                                                    <ContentControl x:Name="CheckDlc_PluginListDlcAll" Height="640" VerticalAlignment="Top">
                                                         <ContentControl.Resources>
                                                             <Style TargetType="{x:Type Label}">
                                                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
