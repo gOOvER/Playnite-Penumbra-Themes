@@ -52,7 +52,7 @@
                         </Border>
                     </AdornerDecorator>
                     <ControlTemplate.Triggers>
-                        <DataTrigger Binding="{Binding Title, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                        <DataTrigger Binding="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=''}" Value="">
                             <Setter TargetName="TitleBarBorder" Property="Visibility" Value="Collapsed"/>
                         </DataTrigger>
                         <Trigger Property="WindowState" Value="Maximized">
