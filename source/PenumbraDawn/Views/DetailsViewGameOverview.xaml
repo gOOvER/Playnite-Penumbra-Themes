@@ -1897,9 +1897,9 @@
                                                 <Label Name="PART_ElemReleaseDate" Content="{DynamicResource LOCGameReleaseDateTitle}" />
                                                 <Button Name="PART_ButtonReleaseDate" VerticalAlignment="Center" />
 
-                                                <Label Content="{DynamicResource LOCLanguageLabel}"
+                                                <Label Content="{DynamicResource LOCSettingsLanguageLabel}" VerticalAlignment="Top" Margin="0,4,0,0"
                                                        Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
-                                                <ContentControl x:Name="CheckLocalizations_PluginFlags" VerticalAlignment="Center"
+                                                <ContentControl x:Name="CheckLocalizations_PluginFlags" VerticalAlignment="Center" Margin="0,4,0,6"
                                                                 Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
 
                                                 <Label Content="System"
@@ -2041,6 +2041,10 @@
                                             <TabItem Header="{DynamicResource LOCGameDescriptionTitle}" 
                                                      Visibility="{Binding Visibility, ElementName=PART_ElemDescription}">
                                                 <StackPanel Name="PART_ElemDescription">
+                                                    <Border Style="{DynamicResource PanelBorder}" Padding="10,8,10,4" Margin="0,4,0,8"
+                                                            Visibility="{PluginSettings Plugin=NiteSteam, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
+                                                        <ContentControl x:Name="NiteSteam_NiteSteamBadges" />
+                                                    </Border>
                                                     <HtmlTextView Name="PART_HtmlDescription"
                                                             Margin="0,5,0,5"
                                                             HtmlFontSize="{DynamicResource FontSize}"
@@ -2140,7 +2144,7 @@
                                             </TabItem>
                                             <TabItem Header="Languages" Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
                                                 <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="14,12,14,12">
-                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" MinHeight="480" Height="480" VerticalAlignment="Top"/>
+                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" MinHeight="520" Height="640" VerticalAlignment="Top"/>
                                                 </Border>
                                             </TabItem>
                                             <TabItem Header="{DynamicResource LOC_NewsViewer_NewsViewerControl_NewsLabel}">

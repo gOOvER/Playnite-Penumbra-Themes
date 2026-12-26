@@ -629,6 +629,10 @@
                                         <TabControl>
                                             <TabItem Header="{DynamicResource LOCGameDescriptionTitle}" x:Name="DescriptionTab">
                                                 <StackPanel DockPanel.Dock="Right" Margin="2,0,2,0">
+                                                    <Border Style="{DynamicResource PanelBorder}" Padding="10,8,10,4"
+                                                            Visibility="{PluginSettings Plugin=NiteSteam, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
+                                                        <ContentControl x:Name="NiteSteam_NiteSteamBadges" />
+                                                    </Border>
                                                     <Border Style="{DynamicResource PanelBorder}" Padding="4,4,4,0"
                                                             Visibility="{PluginSettings Plugin=PlayniteAchievements, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={PluginSettings Plugin=SuccessStory, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}, Mode=OneWay}">
                                                         <StackPanel>
@@ -638,15 +642,18 @@
                                                                             Visibility="{PluginStatus Plugin=PlayniteAchievements, Path=IsInstalled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
                                                         </StackPanel>
                                                     </Border>
-                                                    <StackPanel Name="PART_ElemNotes">
-                                                        <TextBlock Text="{DynamicResource LOCNotesLabel}" Margin="0,15,0,5"
-                                                       Style="{DynamicResource BaseTextBlockStyle}" />
-                                                        <Separator Background="{DynamicResource PanelSeparatorBrush}" />
-                                                        <TextBox Name="PART_TextNotes" IsReadOnly="True"
-                                                     BorderThickness="0"
-                                                     AcceptsReturn="True" TextWrapping="Wrap"
-                                                     Margin="-1,5,-1,5" Padding="5"/>
-                                                    </StackPanel>
+                                                    <Border Style="{DynamicResource PanelBorder}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_ElemNotes}">
+                                                        <StackPanel Name="PART_ElemNotes">
+                                                            <TextBlock Text="{DynamicResource LOCNotesLabel}" Margin="0,4,0,6" FontWeight="SemiBold"
+                                                                       Style="{DynamicResource BaseTextBlockStyle}" />
+                                                            <Separator Background="{DynamicResource PanelSeparatorBrush}" Margin="0,0,0,6" />
+                                                            <TextBox Name="PART_TextNotes" IsReadOnly="True"
+                                                                     BorderThickness="0" Background="Transparent"
+                                                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                                                     Margin="0" Padding="2"/>
+                                                        </StackPanel>
+                                                    </Border>
                                                     <Border Style="{DynamicResource PanelBorder}" Padding="7,7,2,7"
                                                             Visibility="{PluginSettings Plugin=NewsViewer, Path=ReviewsAvailable, Mode=OneWay, FallbackValue={x:Static Visibility.Collapsed}}">
                                                         <ContentControl x:Name="NewsViewer_NewsViewerControl" ClipToBounds="True"/>
@@ -946,9 +953,6 @@
                                                     </Border>
                                                     <Border Style="{DynamicResource PanelBorder}">
                                                         <StackPanel Name="PART_ElemDescription">
-                                                            <!--<TextBlock Text="{DynamicResource LOCGameDescriptionTitle}" Margin="0,15,0,5"
-                                                        Style="{DynamicResource BaseTextBlockStyle}" />-->
-                                                            <Separator Background="{DynamicResource PanelSeparatorBrush}" />
                                                             <HtmlTextView Name="PART_HtmlDescription"
                                                             Margin="0,5,0,5"
                                                             HtmlFontSize="{DynamicResource FontSize}"
@@ -1056,7 +1060,7 @@
                                             </TabItem>
                                             <TabItem Header="Languages" Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
                                                 <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="14,12,14,12">
-                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" MinHeight="480" Height="480" VerticalAlignment="Top"/>
+                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" MinHeight="520" Height="640" VerticalAlignment="Top"/>
                                                 </Border>
                                             </TabItem>
                                             <TabItem Header="{DynamicResource LOCSsvTitle}" Visibility="{PluginSettings Plugin=ScreenshotsVisualizer, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
