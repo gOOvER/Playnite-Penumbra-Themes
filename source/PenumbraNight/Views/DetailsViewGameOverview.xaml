@@ -511,9 +511,9 @@
 
                                                     <Label Name="PART_ElemReleaseDate" Content="{DynamicResource LOCGameReleaseDateTitle}" />
                                                     <Button Name="PART_ButtonReleaseDate" VerticalAlignment="Center" />
-                                                    <Label Content="{DynamicResource LOCLanguageLabel}"
+                                                    <Label Content="{DynamicResource LOCSettingsLanguageLabel}" VerticalAlignment="Top" Margin="0,4,0,0"
                                                            Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
-                                                    <ContentControl x:Name="CheckLocalizations_PluginFlags" VerticalAlignment="Center"
+                                                    <ContentControl x:Name="CheckLocalizations_PluginFlags" VerticalAlignment="Center" Margin="0,4,0,6"
                                                                     Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
 
                                                     <Label Content="System"
