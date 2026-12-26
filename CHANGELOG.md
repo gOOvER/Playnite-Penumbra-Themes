@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **NiteSteam Integration (Penumbra Night & Penumbra Dawn)**: Embedded the clickable `NiteSteam_NiteSteamBadges` pill bar at the top of the Game Description tab (auto-hidden when NiteSteam has no data).
+
 ### Changed
 - **Dialog Window & Button Polish (Penumbra Night & Penumbra Dawn)**:
   - Switched standard `Button` foreground from `GlyphBrush` to high-contrast `TextBrush` with subtle `NormalBorderBrush` framing and `IsDefault` accent border highlight (`GlyphBrush`) so dialog buttons (`Save`, `Cancel`, `Download Metadata`, etc.) are crisp and readable.
-  - Upgraded `StandardWindowStyle` dialog windows (`Edit Game Details`, `Settings`, etc.) to a 2-row grid layout with a spacious 34px rounded title bar (`CornerRadius="8"`) that cleanly collapses on titleless progress dialogs so header borders never overlap content.
+  - Upgraded `StandardWindowStyle` dialog windows (`Edit Game Details`, `Settings`, etc.) to a 2-row grid layout with a spacious 34px rounded title bar (`CornerRadius="8"`) that cleanly collapses on titleless progress dialogs (`TargetNullValue=''`) so header borders never overlap content.
   - Improved `TabItem` contrast in **Penumbra Night** (`TextBrush` + semibold on selected tabs, dimmed inactive tabs) for cleaner dialog navigation.
+- **Performance & Dead-Code Cleanup**:
+  - Switched `DropShadowEffect` in `DetailsViewItemTemplate.xaml` from `RenderingBias="Quality"` to `RenderingBias="Performance"` and `DuplicateHider_SourceSelector1` in `GridViewItemTemplate.xaml` from `Fant` to `HighQuality` for smoother library scrolling.
+  - Removed commented-out dead XAML blocks in `DetailsViewGameOverview.xaml`, removed the orphaned `<Separator>` at the top of the Description card, wrapped `PART_ElemNotes` in a matching `PanelBorder` card, replaced invalid `LOCLanguageLabel` with `LOCSettingsLanguageLabel` + spacing for `CheckLocalizations_PluginFlags`, and let `CheckDlc_PluginListDlcAll` and `CheckLocalizations_PluginListLanguages` auto-size cleanly with the outer page scroll (no nested scrollbars).
 
 ## [1.5.0] - 2026-12-18
 

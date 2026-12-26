@@ -72,7 +72,7 @@
                                         HorizontalAlignment="Right" 
                                         VerticalAlignment="Bottom" Margin="5"
                                         Grid.Row="0">
-                            <ContentControl x:Name="DuplicateHider_SourceSelector1" RenderOptions.BitmapScalingMode="Fant" Visibility="Visible" MaxHeight="25"/>
+                            <ContentControl x:Name="DuplicateHider_SourceSelector1" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Visible" MaxHeight="25"/>
                         </Border>
                         <Viewbox VerticalAlignment="Center" HorizontalAlignment="Center"
                                             Name="GameControls"  Visibility="Collapsed"

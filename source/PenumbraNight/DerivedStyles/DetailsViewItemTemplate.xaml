@@ -84,7 +84,7 @@
                 x:Key="glowEffect"
                 BlurRadius="8"
                 Opacity="1"
-                RenderingBias="Quality"
+                RenderingBias="Performance"
                 ShadowDepth="0"
                 Color="{DynamicResource GlyphColor}" />
         </Style.Resources>

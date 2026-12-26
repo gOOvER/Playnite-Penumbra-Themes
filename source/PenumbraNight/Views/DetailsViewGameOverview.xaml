@@ -418,16 +418,6 @@
 
 
 
-                                            <!--<Separator Background="{DynamicResource PanelSeparatorBrush}" />-->
-                                            <!--<Border Style="{DynamicResource PanelBorder}" Margin="0,0,7,0" Padding="7,0,0,0"
-                                                    Visibility="{PluginSettings Plugin=SuccessStory, Path=HasData, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
-                                                <DockPanel>
-                                                    <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Locked}" DockPanel.Dock="Right"/>
-                                                    <TextBlock Text="/" DockPanel.Dock="Right"/>
-                                                    <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked}" DockPanel.Dock="Right"/>
-                                                    <TextBlock Text="{DynamicResource LOCSuccessStoryAchievements}" DockPanel.Dock="Left"/>
-                                                </DockPanel>
-                                            </Border>-->
                                             <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,7,10,15" Padding="14,10,14,14" VerticalAlignment="Top">
                                                 <GridEx Margin="0,5,0,10"
                                                 ColumnCount="2" StarColumns="1"
@@ -435,15 +425,6 @@
                                                     <Grid.Resources>
                                                         <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
                                                     </Grid.Resources>
-
-                                                    <!--<Label Name="PART_ElemPlayTime" Content="{DynamicResource LOCTimePlayed}" />
-                                                <TextBlock Name="PART_TextPlayTime" VerticalAlignment="Center" />-->
-
-                                                    <!--<Label Name="PART_ElemLastPlayed" Content="{DynamicResource LOCLastPlayed}" />
-                                                <TextBlock Name="PART_TextLastActivity" VerticalAlignment="Center" />-->
-
-                                                    <!--<Label Name="PART_ElemCompletionStatus" Content="{DynamicResource LOCCompletionStatus}" />
-                                                <TextBlock Name="PART_TextCompletionStatus" VerticalAlignment="Center" />-->
 
                                                     <Label Name="PART_ElemInstallDirectory" Content="{DynamicResource LOCGameInstallDirTitle}" />
                                                     <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center">
@@ -1060,7 +1041,7 @@
                                             </TabItem>
                                             <TabItem Header="Languages" Visibility="{PluginSettings Plugin=CheckLocalizations, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}, Mode=OneWay}">
                                                 <Border Background="#70101016" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Margin="0,5,0,10" Padding="14,12,14,12">
-                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" MinHeight="520" Height="640" VerticalAlignment="Top"/>
+                                                    <ContentControl x:Name="CheckLocalizations_PluginListLanguages" VerticalAlignment="Top"/>
                                                 </Border>
                                             </TabItem>
                                             <TabItem Header="{DynamicResource LOCSsvTitle}" Visibility="{PluginSettings Plugin=ScreenshotsVisualizer, Path=HasData, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
